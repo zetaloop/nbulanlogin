@@ -30,18 +30,16 @@ def update_state():
 def login_btn():
     status_var.set("正在登录")
     root.update()
-    url = getstate()
-    match url:
+    sta_val = getstate()
+    match sta_val:
         case "Login":
-            result = login(url.more, username_var.get(), password_var.get())
+            result = login(username_var.get(), password_var.get())
             if result == "Success":
                 sta = "登录成功"
             else:
                 sta = f"登录失败：{result.more}"
         case "Connected":
             sta = "登录已经完成：无需重复登录"
-        case "Unknown":
-            sta = "登录失败：未知服务器状态"
         case "NetworkError":
             sta = "登录失败：连不上服务器"
         case _:
@@ -177,13 +175,13 @@ def settings_btn():
 
 
 def origlogin_btn():
-    """打开原版登录网页"""
-    webbrowser.open("http://10.36.100.2:8181/")
+    """打开登录网页"""
+    webbrowser.open("http://10.87.255.2")
 
 
 def origmanage_btn():
-    """打开原版管理网页"""
-    webbrowser.open("http://10.36.100.1:8080/")
+    """打开管理网页"""
+    webbrowser.open("http://10.87.255.2:8800/home")
 
 
 def set_startup():

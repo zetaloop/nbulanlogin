@@ -1,4 +1,4 @@
-ver = [3.1]
+ver = [3, 2]
 vertxt = "v" + ".".join(map(str, ver))
 
 """
@@ -61,4 +61,10 @@ VERSION LOG
     修复 macOS x64 构建
     增加 Linux arm64 构建
     增加 Windows arm64 构建
+
+3.2 20260827
+    适配深澜科技认证系统（宁大寝室网络升级）
+    网关更换为 10.87.255.2
+    登录改为 JSONP + MD5/RC4/SHA1 加密
+    退出改为 rad_user_dm 接口
 """
